@@ -1,0 +1,159 @@
+@model List<Domain>
+@{
+  var domainData = Model.Select(d => new { id = d.Id, fr = d.NameFr, en = d.NameEn, ar = d.NameAr, emoji = d.Emoji, color = d.Color });
+}
+<script>window.MMK_DOMAINS = @Html.Raw(Json.Serialize(domainData));</script>
+
+@* ═════════ ÉCRAN 1 — CHOISIR UN PSEUDO (aucune saisie) ═════════ *@
+<section id="screenWelcome" class="screen shell">
+  <div class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow" id="heroEyebrow"></div>
+      <h1 id="heroTitle"></h1>
+      <p id="heroSub"></p>
+    </div>
+    <div class="mascot" aria-hidden="true">🦊<span id="mascotSpeech"></span></div>
+  </div>
+
+  <div class="card pseudo-card">
+    <h2 id="pseudoTitle"></h2>
+    <p class="sub" id="pseudoSub"></p>
+    <div class="pseudo-grid" id="pseudoGrid" role="listbox"></div>
+    <div class="pseudo-actions">
+      <button type="button" id="shuffleBtn" class="btn ghost"></button>
+    </div>
+    <div id="existingBox" class="existing hidden">
+      <p id="existingTitle"></p>
+      <div id="existingList" class="existing-list"></div>
+    </div>
+  </div>
+</section>
+
+@* ═════════ ÉCRAN 2 — PROFIL (âge, classe, mondes) ═════════ *@
+<section id="screenProfile" class="screen shell hidden">
+  <div class="profile-head">
+    <div class="avatar-big" id="profAvatar">🦊</div>
+    <div>
+      <div class="eyebrow" id="profEyebrow"></div>
+      <h1 id="profTitle"></h1>
+    </div>
+  </div>
+
+  <div class="profile-grid">
+    <div class="card step-card c-blue">
+      <div class="step-title"><span class="step">1</span><div><h2 id="stepAge"></h2><p id="stepAgeSub"></p></div></div>
+      <div class="age-grid" id="ageGrid"></div>
+    </div>
+
+    <div class="card step-card c-green">
+      <div class="step-title"><span class="step">2</span><div><h2 id="stepGrade"></h2><p id="stepGradeSub"></p></div></div>
+      <div id="gradeRow" class="grade-row"></div>
+      <div id="premiumBox" class="premium"></div>
+    </div>
+
+    <div class="card step-card c-pink wide">
+      <div class="step-title"><span class="step">3</span><div><h2 id="stepDomains"></h2><p id="stepDomainsSub"></p></div>
+        <span id="pickedBadge" class="count-badge"></span></div>
+      <div id="domainGrid" class="domain-grid"></div>
+      <p id="domainNote" class="note"></p>
+    </div>
+  </div>
+
+  <div class="sticky-bar">
+    <button type="button" id="profBack" class="btn ghost"></button>
+    <button type="button" id="saveProfile" class="btn primary big" disabled></button>
+  </div>
+  <div id="profileError" class="error" role="alert"></div>
+</section>
+
+@* ═════════ ÉCRAN 3 — TABLEAU DE BORD ═════════ *@
+<section id="screenDash" class="screen shell hidden">
+  <div class="dash-tabs" role="tablist" id="dashTabs"></div>
+  <div id="dashBody"></div>
+</section>
+
+@* ═════════ CHARGEMENT ═════════ *@
+<section id="loading" class="screen shell hidden">
+  <div class="card loading-card">
+    <div class="spinner-row"><span class="spin">🚀</span><span class="spin delay-1">⚙️</span><span class="spin delay-2">⭐</span></div>
+    <h2 id="loadingMsg"></h2>
+    <div class="load-bar"><div id="loadBar"></div></div>
+  </div>
+</section>
+
+@* ═════════ JEU : LABYRINTHE + MISSIONS ═════════ *@
+<section id="game" class="screen shell hidden">
+  <div class="game-head">
+    <div><div class="eyebrow" id="gameEyebrow"></div><h1 id="gameTitle"></h1></div>
+    <button id="quitButton" class="btn ghost" type="button"></button>
+  </div>
+
+  <div class="hud">
+    <div class="hearts" id="hearts" aria-label="Cœurs">❤️ ❤️ ❤️</div>
+    <div class="progress-wrap">
+      <div class="progress-label"><span id="progressLabel"></span><b id="progressText">0 / 0</b></div>
+      <div class="progress"><div id="progressBar"></div></div>
+    </div>
+    <div class="pill star-pill">⭐ <span id="score">0</span></div>
+    <div class="pill offer-pill hidden" id="offerPill">🎁 <div class="offer-bar-wrap"><div id="offerBar"></div></div><span id="offerPct">0%</span></div>
+  </div>
+
+  <div class="game-layout">
+    <div class="maze-panel card">
+      <div class="maze-top"><b id="forestTitle"></b><span id="mazeHint"></span></div>
+      <canvas id="mazeCanvas" class="maze-canvas" tabindex="0" aria-label="Labyrinthe"></canvas>
+      <div class="maze-controls" aria-label="Commandes tactiles">
+        <button type="button" data-move="up" aria-label="Haut">▲</button>
+        <div class="maze-controls-row">
+          <button type="button" data-move="left" aria-label="Gauche">◀</button>
+          <button type="button" data-move="down" aria-label="Bas">▼</button>
+          <button type="button" data-move="right" aria-label="Droite">▶</button>
+        </div>
+      </div>
+      <div class="maze-legend"><span id="legendYou"></span><span id="legendMission"></span><span id="legendGoal"></span></div>
+    </div>
+
+    <div class="mission-panel card">
+      <div class="buddy-row">
+        <div class="buddy" id="buddy">🦊</div>
+        <div class="speech" id="buddyMessage"></div>
+      </div>
+      <div id="missionContent"></div>
+      <div class="agent-buttons">
+        <button id="agentHelp" class="btn ghost small" type="button"></button>
+        <button id="agentRules" class="btn ghost small" type="button"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+@* ═════════ RÉSULTATS ═════════ *@
+<div id="resultModal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="result-emoji" id="resultEmoji">🏆</div>
+    <h2 id="resultTitle"></h2>
+    <p id="resultText"></p>
+    <div class="score-summary">
+      <div class="score-big"><span id="finalScore">0</span><span>/</span><span id="finalMax">0</span></div>
+      <div class="stars-row" id="finalStarsRow"></div>
+    </div>
+    <div class="gains" id="gains"></div>
+    <div id="newBadges" class="new-badges"></div>
+    <div id="voucherZone" class="hidden">
+      <div class="voucher-card">
+        <div>🎉 <b id="voucherTitle"></b></div>
+        <div class="voucher-code" id="voucherCode"></div>
+        <img id="voucherQr" class="qr-img" alt="QR Code" style="display:none"/>
+        <p class="voucher-hint" id="voucherHint"></p>
+      </div>
+    </div>
+    <div id="resultDetails" class="result-details"></div>
+    <div class="modal-actions">
+      <button id="restartButton" class="btn primary" type="button"></button>
+      <button id="dashButton" class="btn" type="button"></button>
+      <button id="shareButton" class="btn ghost" type="button"></button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden" role="status"></div>

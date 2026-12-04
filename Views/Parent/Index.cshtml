@@ -1,0 +1,61 @@
+@model MazeMindKids.Models.ParentDashboardViewModel
+@using System.Globalization
+@{
+  Layout = null;
+  var logged = Model != null && !string.IsNullOrEmpty(Model.Email);
+  var error = ViewBag.Error as string;
+  var message = ViewBag.Message as string;
+  string DateLabel(DateTime? d) => d.HasValue ? d.Value.ToLocalTime().ToString("dd/MM/yyyy à HH:mm", CultureInfo.GetCultureInfo("fr-FR")) : "Aucune partie";
+}
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Espace Parent — MazeMind Kids</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+:root{--ink:#202a44;--muted:#718096;--line:#e7ebf2;--blue:#5268d9;--pale:#f5f7ff;--green:#15966b;--red:#bd4353}*{box-sizing:border-box}body{margin:0;background:#f7f8fc;color:var(--ink);font:15px Nunito,Arial,sans-serif}a{color:inherit}.top{background:#fff;border-bottom:1px solid var(--line);padding:14px max(20px,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:19px;font-weight:900;text-decoration:none}.top a.back{color:var(--blue);font-weight:800;text-decoration:none}.wrap{max-width:1120px;margin:32px auto;padding:0 18px}.hero{margin-bottom:22px}.hero h1{font-size:30px;margin:0 0 5px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 18px #27345b08}.stat b{font-size:28px;display:block}.stat span{color:var(--muted);font-weight:700}.section{margin-top:20px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.section h2{font-size:20px;margin:0 0 12px}.form-grid{display:grid;grid-template-columns:1.5fr .7fr auto;gap:10px;align-items:end}.field label{display:block;font-weight:800;font-size:13px;margin-bottom:5px}.field input,.field select{width:100%;border:1px solid #dce2ed;border-radius:11px;padding:12px;font:inherit;background:#fff}.btn{border:0;border-radius:11px;padding:12px 17px;background:var(--blue);color:#fff;font:800 14px Nunito;cursor:pointer}.btn.light{background:var(--pale);color:var(--blue)}.btn.danger{background:#fff0f1;color:var(--red);padding:8px 11px}.msg{padding:12px 15px;border-radius:12px;margin:0 0 14px;font-weight:800}.msg.err{background:#fff0f1;color:var(--red)}.msg.ok{background:#eaf8f2;color:#167a58}.child{margin-top:14px}.child-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.child h3{margin:0;font-size:19px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.chip{background:var(--pale);padding:8px 11px;border-radius:10px;font-weight:800;font-size:13px}.smallstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.smallstats div{background:#f8f9fc;border-radius:12px;padding:10px}.smallstats b{display:block;font-size:20px}.smallstats span{font-size:12px;color:var(--muted);font-weight:700}.domain-list{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.domain{font-size:12px;background:#eef7f4;color:#167a58;padding:6px 9px;border-radius:9px;font-weight:800}.history{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}.history td,.history th{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line)}.history th{color:var(--muted)}.empty{padding:22px;text-align:center;color:var(--muted);background:#fafbfe;border-radius:14px}.auth{max-width:820px;margin:45px auto;display:grid;grid-template-columns:1fr 1fr;gap:16px}.auth .card h2{margin-top:0}.auth form{display:grid;gap:11px}.auth input{width:100%;padding:12px;border:1px solid #dce2ed;border-radius:11px;font:inherit}.hint{font-size:13px;color:var(--muted);line-height:1.5}.foot{text-align:center;color:var(--muted);font-size:12px;margin:28px 0}@@media(max-width:760px){.grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.auth{grid-template-columns:1fr;margin:22px auto}.smallstats{grid-template-columns:1fr 1fr}.hero h1{font-size:25px}.history{font-size:11px}}
+</style></head><body>
+<header class="top"><a class="brand" href="/">🧩 MazeMind Kids <span class="muted">· Espace Parent</span></a><a class="back" href="/">← Retour au jeu</a></header>
+@if (!logged)
+{
+  <main class="wrap">
+    <div class="hero"><h1>Bienvenue dans l'espace Parent 👋</h1><p class="muted">Créez votre compte familial pour suivre les apprentissages et les progrès de vos enfants.</p></div>
+    @if (!string.IsNullOrEmpty(error)){<div class="msg err">@error</div>}
+    @if (!string.IsNullOrEmpty(message)){<div class="msg ok">@message</div>}
+    <div class="auth">
+      <section class="card"><h2>Connexion</h2><p class="hint">Vous avez déjà un compte parent ?</p>
+        <form method="post" action="/Parent/Login">@Html.AntiForgeryToken()<div class="field"><label>Email</label><input type="email" name="email" required maxlength="254" autocomplete="email"/></div><div class="field"><label>Mot de passe</label><input type="password" name="password" required autocomplete="current-password"/></div><button class="btn" type="submit">Se connecter</button></form>
+      </section>
+      <section class="card"><h2>Créer un compte</h2><p class="hint">Un compte parent peut gérer plusieurs profils enfants. Les enfants continuent à jouer avec leur pseudo, sans email ni mot de passe.</p>
+        <form method="post" action="/Parent/Register">@Html.AntiForgeryToken()<div class="field"><label>Email</label><input type="email" name="email" required maxlength="254" autocomplete="email"/></div><div class="field"><label>Mot de passe (10 caractères minimum)</label><input type="password" name="password" required minlength="10" maxlength="200" autocomplete="new-password"/></div><div class="field"><label>Confirmer le mot de passe</label><input type="password" name="confirmPassword" required minlength="10" maxlength="200" autocomplete="new-password"/></div><button class="btn" type="submit">Créer mon compte parent</button></form>
+      </section>
+    </div>
+    <p class="foot">Les données de suivi sont conservées sur le serveur de MazeMind Kids. Les enfants n'ont pas besoin de créer de compte personnel.</p>
+  </main>
+}
+else
+{
+  <main class="wrap">
+    <div class="hero"><div class="section-head"><div><h1>Bonjour ! 👋</h1><p class="muted">Votre tableau de bord familial · @Model.Email</p></div><form method="post" action="/Parent/Logout">@Html.AntiForgeryToken()<button class="btn light" type="submit">Se déconnecter</button></form></div></div>
+    @if (!string.IsNullOrEmpty(error)){<div class="msg err">@error</div>}
+    @if (!string.IsNullOrEmpty(message)){<div class="msg ok">@message</div>}
+    <section class="card section"><h2>Ajouter un profil enfant</h2><p class="hint">Saisissez le pseudo que l'enfant sélectionnera dans le jeu, ainsi que son âge. Le pseudo doit correspondre exactement à celui affiché dans MazeMind Kids.</p>
+      <form class="form-grid" method="post" action="/Parent/Children/Add">@Html.AntiForgeryToken()<div class="field"><label>Pseudo de l'enfant</label><input name="pseudo" required minlength="2" maxlength="40" placeholder="Ex. Renard Magique"/></div><div class="field"><label>Âge</label><select name="age" required>@for(int a=6;a<=14;a++){<option value="@a">@a ans</option>}</select></div><button class="btn" type="submit">＋ Ajouter l'enfant</button></form>
+    </section>
+    <section class="section"><h2>Mes enfants (@Model.Children.Count)</h2>
+    @if (Model.Children.Count == 0){<div class="empty">Aucun profil pour le moment. Ajoutez votre premier enfant ci-dessus pour commencer le suivi.</div>}
+    @foreach (var child in Model.Children)
+    {
+      <article class="card child">
+        <div class="child-top"><div><h3>🧒 @child.Pseudo</h3><span class="muted">@child.Age ans · Dernière activité : @DateLabel(child.LastPlayed)</span></div><form method="post" action="/Parent/Children/Delete" onsubmit="return confirm('Supprimer ce profil et son historique ?')">@Html.AntiForgeryToken()<input type="hidden" name="childId" value="@child.Id"/><button class="btn danger" type="submit">Supprimer</button></form></div>
+        <div class="smallstats" style="margin-top:15px"><div><b>@child.Games</b><span>Parties terminées</span></div><div><b>⭐ @child.TotalStars</b><span>Étoiles gagnées</span></div><div><b>@child.AveragePercent%</b><span>Réussite moyenne</span></div><div><b>@(child.LastPlayed.HasValue ? child.LastPlayed.Value.ToLocalTime().ToString("dd/MM") : "—")</b><span>Dernière partie</span></div></div>
+        @if(child.DomainStars.Count>0){<h4>Progression par domaine</h4><div class="domain-list">@foreach(var d in child.DomainStars.OrderByDescending(x=>x.Value)){<span class="domain">@d.Key · ⭐ @d.Value</span>}</div>}
+        @if(child.RecentGames.Count>0){<h4>Dernières parties</h4><div style="overflow-x:auto"><table class="history"><thead><tr><th>Date</th><th>Score</th><th>Réussite</th><th>Durée</th></tr></thead><tbody>@foreach(var game in child.RecentGames){<tr><td>@DateLabel(game.PlayedAt)</td><td>@game.Score / @game.MaxScore</td><td>@game.Percent%</td><td>@game.DurationMinutes min</td></tr>}</tbody></table></div>}
+        else{<p class="hint">Aucune partie enregistrée. Pour associer les résultats, l'enfant doit jouer dans ce navigateur pendant que votre compte parent est connecté, en choisissant le pseudo et l'âge enregistrés ici.</p>}
+      </article>
+    }
+    </section>
+    <p class="foot">Conseil : gardez votre session parent connectée sur l'appareil utilisé par l'enfant pour associer automatiquement ses parties à son profil familial.</p>
+  </main>
+}
+</body></html>

@@ -1,0 +1,22 @@
+[
+  {
+    "Id": "offer-2024-10pct",
+    "TitleFr": "Bravo ! Tu as gagné une réduction de 10% !",
+    "TitleEn": "Congrats! You earned a 10% discount!",
+    "TitleAr": "مبروك! لقد ربحت خصم 10%!",
+    "ThresholdPercent": 70,
+    "Type": "voucher",
+    "Value": "10%",
+    "ExpiresAt": null
+  },
+  {
+    "Id": "offer-2024-gift",
+    "TitleFr": "Superstar ! Tu as gagné un cadeau surprise !",
+    "TitleEn": "Superstar! You earned a surprise gift!",
+    "TitleAr": "نجم! لقد ربحت هدية مفاجئة!",
+    "ThresholdPercent": 90,
+    "Type": "gift",
+    "Value": "🎁 Cadeau",
+    "ExpiresAt": null
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "Id": "c13d7cae6b3b4ddfb5eca53f3d78c728",
+    "Email": "maryemm.amaraa@gmail.com",
+    "PasswordHash": "AQAAAAIAAYagAAAAEOjXx/e5BEEJ5tqzKo4FXXrx10UcXhp9dp1o8EGVELTEAHsg/IiSJSKRHHZZEtTJ8w==",
+    "CreatedAt": "2026-12-04T21:36:21.3187146Z",
+    "Children": [
+      {
+        "Id": "ac9d825c506944d7a7a638884639a6c0",
+        "Pseudo": "Renard Magique",
+        "Age": 6,
+        "CreatedAt": "2026-12-04T21:36:41.2891481Z",
+        "Games": []
+      }
+    ]
+  }
+]

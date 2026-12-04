@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <title>عبقرينو — Abqarino</title>
+  <link rel="icon" href="~/images/logo.svg" type="image/svg+xml"/>
+  <link rel="apple-touch-icon" href="~/images/apple-touch-icon.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="~/css/dark-adventure.css" asp-append-version="true"/>
+  <link rel="manifest" href="~/manifest.json"/>
+  <meta name="theme-color" content="#0d1033"/>
+</head>
+<body>
+  <div class="bg-stars" aria-hidden="true"></div>
+  <nav class="topbar">
+    <a class="brand" href="/" aria-label="عبقرينو"><img class="brand-logo" src="~/images/logo.svg" alt="" width="40" height="40"/><span class="brand-name">عبقرينو</span></a>
+    <span class="tagline" id="tagline">Apprends en t'amusant !</span>
+    <div class="topbar-actions">
+      <div class="lang-switch" role="group" aria-label="Langue">
+        <button type="button" class="lang-btn" data-lang="fr">FR</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ar">عربي</button>
+      </div>
+      <button id="musicBtn" class="icon-btn" type="button" title="Musique" aria-label="Musique">🎵</button>
+      <button id="sfxBtn" class="icon-btn" type="button" title="Sons" aria-label="Effets sonores">🔊</button>
+      <button id="playerChip" class="player-chip hidden" type="button"></button>
+    </div>
+  </nav>
+  <main>@RenderBody()</main>
+  <footer>
+    <p id="footerText">عبقرينو — Jeu éducatif sans publicité ni données personnelles 🛡️</p>
+    <p><a class="teacher-link" href="/Parent">👨‍👩‍👧 Espace parent</a> · <a class="teacher-link" id="teacherLink" href="/Teacher">👩‍🏫 Espace enseignant</a></p>
+  </footer>
+  <canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+  <script src="~/js/i18n.js" asp-append-version="true"></script>
+  <script src="~/js/rewards.js" asp-append-version="true"></script>
+  <script src="~/js/audio.js" asp-append-version="true"></script>
+  <script src="~/js/maze-render.js" asp-append-version="true"></script>
+  <script src="~/js/game.js" asp-append-version="true"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# Fichiers générés par .NET
+bin/
+obj/
+[Bb]uild/
+[Dd]ebug/
+[Rr]elease/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# IDE
+.idea/
+.vscode/
+
+# Logs
+logs/
+*.log
+
+# Configuration locale
+appsettings.Development.json
+appsettings.Developement.json
+.env
+.env.*
+!.env.example
+
+# Secrets
+secrets.json

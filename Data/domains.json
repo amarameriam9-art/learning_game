@@ -1,0 +1,146 @@
+[
+  {
+    "Id": "math",
+    "NameFr": "Mathématiques",
+    "NameEn": "Mathematics",
+    "NameAr": "الرياضيات",
+    "Emoji": "🎲",
+    "Color": "#4e83e6"
+  },
+  {
+    "Id": "coding",
+    "NameFr": "Informatique et codage",
+    "NameEn": "Coding",
+    "NameAr": "البرمجة",
+    "Emoji": "🤖",
+    "Color": "#8a68d8"
+  },
+  {
+    "Id": "general",
+    "NameFr": "Culture générale",
+    "NameEn": "General knowledge",
+    "NameAr": "معلومات عامة",
+    "Emoji": "💡",
+    "Color": "#f0b83e"
+  },
+  {
+    "Id": "science",
+    "NameFr": "Sciences et expériences",
+    "NameEn": "Science",
+    "NameAr": "العلوم",
+    "Emoji": "🧪",
+    "Color": "#52b98c"
+  },
+  {
+    "Id": "animals",
+    "NameFr": "Animaux et nature",
+    "NameEn": "Animals & nature",
+    "NameAr": "الحيوانات والطبيعة",
+    "Emoji": "🦁",
+    "Color": "#f09b45"
+  },
+  {
+    "Id": "space",
+    "NameFr": "Espace et astronomie",
+    "NameEn": "Space",
+    "NameAr": "الفضاء والفلك",
+    "Emoji": "🚀",
+    "Color": "#6471bd"
+  },
+  {
+    "Id": "geo",
+    "NameFr": "Géographie",
+    "NameEn": "Geography",
+    "NameAr": "الجغرافيا",
+    "Emoji": "🌍",
+    "Color": "#39b8b1"
+  },
+  {
+    "Id": "history",
+    "NameFr": "Histoire et civilisations",
+    "NameEn": "History",
+    "NameAr": "التاريخ والحضارات",
+    "Emoji": "🏰",
+    "Color": "#ad825d"
+  },
+  {
+    "Id": "language",
+    "NameFr": "Langues et vocabulaire",
+    "NameEn": "Languages",
+    "NameAr": "اللغات والمفردات",
+    "Emoji": "💬",
+    "Color": "#e47ba5"
+  },
+  {
+    "Id": "reading",
+    "NameFr": "Contes et lecture",
+    "NameEn": "Stories & reading",
+    "NameAr": "القصص والقراءة",
+    "Emoji": "📚",
+    "Color": "#e16b67"
+  },
+  {
+    "Id": "arts",
+    "NameFr": "Arts et dessin",
+    "NameEn": "Arts",
+    "NameAr": "الفنون والرسم",
+    "Emoji": "🎨",
+    "Color": "#d76bb2"
+  },
+  {
+    "Id": "music",
+    "NameFr": "Musique",
+    "NameEn": "Music",
+    "NameAr": "الموسيقى",
+    "Emoji": "🎵",
+    "Color": "#7775ce"
+  },
+  {
+    "Id": "sport",
+    "NameFr": "Sport et santé",
+    "NameEn": "Sports & health",
+    "NameAr": "الرياضة والصحة",
+    "Emoji": "⚽",
+    "Color": "#70b95e"
+  },
+  {
+    "Id": "food",
+    "NameFr": "Cuisine et alimentation",
+    "NameEn": "Food",
+    "NameAr": "الطبخ والتغذية",
+    "Emoji": "🍎",
+    "Color": "#e98b71"
+  },
+  {
+    "Id": "eco",
+    "NameFr": "Environnement et écologie",
+    "NameEn": "Environment",
+    "NameAr": "البيئة",
+    "Emoji": "🌱",
+    "Color": "#4b9b70"
+  },
+  {
+    "Id": "logic",
+    "NameFr": "Logique et énigmes",
+    "NameEn": "Logic & puzzles",
+    "NameAr": "المنطق والألغاز",
+    "Emoji": "🧩",
+    "Color": "#7d91a8"
+  },
+  {
+    "Id": "internet",
+    "NameFr": "Sécurité sur Internet",
+    "NameEn": "Internet safety",
+    "NameAr": "السلامة على الإنترنت",
+    "Emoji": "🛡️",
+    "Color": "#5f9fc8"
+  },
+  {
+    "Id": "inventions",
+    "NameFr": "Inventions et technologies",
+    "NameEn": "Inventions",
+    "NameAr": "الاختراعات والتكنولوجيا",
+    "Emoji": "⚙️",
+    "Color": "#ba8958"
+  }
+]

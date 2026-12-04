@@ -1,0 +1,279 @@
+@{
+    Layout = null;
+    bool configured = ViewBag.Configured;
+    string? teacher = ViewBag.Name;
+    int err = ViewBag.Error;
+}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Espace enseignant — عبقرينو</title>
+  <style>
+    :root{--ink:#25345f;--muted:#7481a3;--line:#e4eaf6;--bg:#f3f7ff;--ok:#16865f;--ok-bg:#e2f8ef;--no:#d74760;--no-bg:#ffedf0;--wait:#a56a00;--wait-bg:#fff5d8;--brand:#7059e8}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Nunito',system-ui,sans-serif;background:linear-gradient(180deg,#eef4ff,#f8f8ff);color:var(--ink);font-size:16px}
+    header{background:linear-gradient(110deg,#536fe9,#8461e9);color:#fff;padding:14px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    header h1{font-size:20px;margin:0;flex:1}
+    header a,header button{color:#fff;background:#ffffff2e;border:0;border-radius:20px;padding:8px 16px;font:700 14px inherit;cursor:pointer;text-decoration:none}
+    header a:hover,header button:hover{background:#ffffff55}
+    main{max-width:1000px;margin:24px auto;padding:0 16px}
+    .card{background:#fff;border:1px solid #e7ecf8;border-radius:22px;padding:22px;box-shadow:0 10px 28px #405b9812;margin-bottom:16px}
+    .login{max-width:460px;margin:60px auto}.login h2{font-size:27px}.login .btn{min-width:150px}
+    label{display:block;font-weight:800;font-size:14px;margin:12px 0 4px}
+    input,select,textarea{width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+    input:focus,select:focus{outline:3px solid #bcd4ff;border-color:var(--brand)}
+    .btn{border:0;border-radius:14px;padding:11px 20px;font:800 15px inherit;cursor:pointer;background:var(--brand);color:#fff}
+    .btn.ok{background:var(--ok)} .btn.no{background:var(--no)} .btn.wait{background:#c9a227}
+    .btn.ghost{background:#eeeafc;color:var(--ink)}
+    .msg{padding:10px 14px;border-radius:12px;font-weight:700;margin-top:12px}
+    .msg.err{background:var(--no-bg);color:var(--no)} .msg.info{background:var(--wait-bg);color:var(--wait)}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .stat{border-radius:14px;padding:14px;text-align:center}
+    .stat b{display:block;font-size:30px}
+    .stat.all{background:#eef1ff} .stat.v{background:var(--ok-bg);color:var(--ok)} .stat.p{background:var(--wait-bg);color:var(--wait)} .stat.r{background:var(--no-bg);color:var(--no)}
+    .cov{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin-top:10px}
+    .cov div{text-align:center;font-size:12px;font-weight:800;background:#f6f4ff;border-radius:10px;padding:8px 2px}
+    .cov i{display:block;height:6px;background:var(--line);border-radius:6px;margin:6px 6px 4px;overflow:hidden}
+    .cov i span{display:block;height:100%;background:var(--ok)}
+    .filters{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:end}
+    .q{border-left:6px solid var(--wait)} .q.validated{border-left-color:var(--ok)} .q.rejected{border-left-color:var(--no)}
+    .q h3{margin:0 0 8px;font-size:18px}
+    .meta{font-size:12px;color:var(--muted);font-weight:700;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+    .pill{border-radius:20px;padding:3px 10px;font-weight:800;font-size:12px}
+    .pill.validated{background:var(--ok-bg);color:var(--ok)} .pill.rejected{background:var(--no-bg);color:var(--no)} .pill.pending{background:var(--wait-bg);color:var(--wait)}
+    .choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+    .choice{border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:700}
+    .choice.correct{border-color:var(--ok);background:var(--ok-bg)}
+    .info{font-size:14px;color:var(--muted);margin:4px 0}
+    .edit{display:grid;grid-template-columns:140px 140px 1fr 1fr;gap:10px;margin-top:12px}
+    .actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
+    .saved{color:var(--ok);font-weight:800;font-size:14px}
+    .pager{display:flex;gap:10px;justify-content:center;align-items:center;margin:16px 0}
+    header h1{letter-spacing:-.3px}.stat{border-radius:17px}.q{border-radius:15px;background:#fff;box-shadow:0 5px 16px #405b980d;padding:16px}.filters select,.filters input{min-height:44px}@@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.filters{grid-template-columns:1fr 1fr}.edit{grid-template-columns:1fr 1fr}.choices{grid-template-columns:1fr}.cov{grid-template-columns:repeat(5,1fr)}}
+  </style>
+</head>
+<body>
+<header>
+  <h1>👩‍🏫 Espace enseignant — عبقرينو</h1>
+  <a href="/">← Retour au jeu</a>
+  @if (teacher != null)
+  {
+    <a href="/Teacher/Export">⬇ Export CSV</a>
+    <span>@teacher</span>
+    <form method="post" action="/Teacher/Logout" style="margin:0"><button type="submit">Se déconnecter</button></form>
+  }
+</header>
+<main>
+@if (!configured)
+{
+  <div class="card login">
+    <h2>Espace non activé</h2>
+    <p class="msg info">Pour activer l'espace enseignant, définis un code d'accès d'au moins 6 caractères dans
+    <code>appsettings.json</code> : <code>"Teacher": { "AccessCode": "ton-code" }</code>, puis relance le site.</p>
+  </div>
+}
+else if (teacher == null)
+{
+  <div class="card login">
+    <h2>Connexion enseignant</h2>
+    <p class="info">Réservé aux enseignants qui valident les questions du jeu.</p>
+    <form method="post" action="/Teacher/Login">
+      <label for="name">Ton nom (affiché comme validateur)</label>
+      <input id="name" name="name" maxlength="60" required autocomplete="name"/>
+      <label for="code">Code d'accès</label>
+      <input id="code" name="code" type="password" required autocomplete="current-password"/>
+      @if (err == 1) { <div class="msg err">Nom ou code incorrect.</div> }
+      @if (err == 2) { <div class="msg err">Trop d'essais. Réessaie dans 15 minutes.</div> }
+      <div class="actions"><button class="btn" type="submit">Se connecter</button></div>
+    </form>
+  </div>
+}
+else
+{
+  <section class="card">
+    <div class="stats">
+      <div class="stat all"><b id="sTotal">–</b>questions</div>
+      <div class="stat v"><b id="sVal">–</b>validées</div>
+      <div class="stat p"><b id="sPen">–</b>à valider</div>
+      <div class="stat r"><b id="sRej">–</b>rejetées</div>
+    </div>
+    <p class="info" style="margin-top:14px"><b>Couverture du programme</b> — questions validées par classe (1ère à 9ème année) :</p>
+    <div class="cov" id="cov"></div>
+  </section>
+
+  <section class="card">
+    <h2 style="margin:0 0 4px;font-size:20px">🤖 Générer des questions avec l'IA</h2>
+    <p class="info" style="margin:0 0 8px">Les questions créées <b>entrent tout de suite dans le jeu</b>, marquées « à valider » 🤖. Vérifie-les ensuite ci-dessous : <b>✅ Valider</b> ou <b>❌ Rejeter</b> (une question rejetée disparaît du jeu).</p>
+    <div class="filters" style="grid-template-columns:repeat(4,1fr)">
+      <div><label>Langue</label><select id="gLang"><option value="fr">Français</option><option value="ar">العربية</option><option value="en">English</option></select></div>
+      <div><label>Matière</label><select id="gDomain"></select></div>
+      <div><label>Classe min.</label><select id="gMin"></select></div>
+      <div><label>Classe max.</label><select id="gMax"></select></div>
+      <div><label>Difficulté</label><select id="gDiff"><option value="1">1 — facile</option><option value="2">2 — moyen</option><option value="3">3 — difficile</option></select></div>
+      <div><label>Nombre (1 à 10)</label><input id="gCount" type="number" min="1" max="10" value="5"/></div>
+      <div style="grid-column:span 2"><label>Chapitre / thème (facultatif)</label><input id="gTopic" maxlength="120" placeholder="ex. additions jusqu'à 100, les verbes du 1er groupe…"/></div>
+    </div>
+    <div class="actions"><button class="btn" id="gBtn" type="button">✨ Générer</button><span class="saved" id="gMsg"></span></div>
+  </section>
+
+  <section class="card">
+    <div class="filters">
+      <div><label>Langue</label><select id="fLang"><option value="">Toutes</option><option value="fr">Français</option><option value="ar">العربية</option><option value="en">English</option></select></div>
+      <div><label>Matière</label><select id="fDomain"><option value="">Toutes</option></select></div>
+      <div><label>Statut</label><select id="fStatus"><option value="">Tous</option><option value="pending" selected>À valider</option><option value="validated">Validées</option><option value="rejected">Rejetées</option></select></div>
+      <div><label>Classe</label><select id="fGrade"><option value="">Toutes</option></select></div>
+      <div><label>Recherche</label><input id="fQ" placeholder="mot de la question"/></div>
+    </div>
+  </section>
+
+  <div id="list"></div>
+  <div class="pager"><button class="btn ghost" id="prev">← Précédent</button><span id="pageInfo"></span><button class="btn ghost" id="next">Suivant →</button></div>
+
+  <script>
+  (function(){
+    const H = { 'X-Requested-With': 'fetch', 'Content-Type': 'application/json' };
+    const $ = s => document.querySelector(s);
+    const STATUS = { pending: 'À valider', validated: 'Validée', rejected: 'Rejetée' };
+    const GRADE = g => g === 1 ? '1ère année' : g + 'ème année';
+    let page = 1, pages = 1;
+
+    function el(tag, cls, text) {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text !== undefined && text !== null) e.textContent = text;   // textContent : jamais de HTML injecté
+      return e;
+    }
+    async function api(url, opt) {
+      const r = await fetch(url, opt);
+      if (r.status === 401) { location.href = '/Teacher'; throw new Error('non connecté'); }
+      return r;
+    }
+    function gradeSelect(value) {
+      const s = el('select');
+      for (let g = 1; g <= 9; g++) { const o = el('option', '', GRADE(g)); o.value = g; s.appendChild(o); }
+      s.value = value; return s;
+    }
+
+    async function loadStats() {
+      const d = await (await api('/Teacher/Api/Stats')).json();
+      $('#sTotal').textContent = d.total; $('#sVal').textContent = d.validated;
+      $('#sPen').textContent = d.pending; $('#sRej').textContent = d.rejected;
+      const cov = $('#cov'); cov.textContent = '';
+      d.coverage.forEach(c => {
+        const box = el('div', '', c.grade + 'ᵉ');
+        const bar = el('i'); const fill = el('span');
+        fill.style.width = (c.total ? Math.round(c.validated / c.total * 100) : 0) + '%';
+        bar.appendChild(fill); box.appendChild(bar);
+        box.appendChild(el('small', '', c.validated + '/' + c.total));
+        cov.appendChild(box);
+      });
+      const fd = $('#fDomain');
+      if (fd.options.length === 1) d.domains.forEach(x => { const o = el('option', '', x); o.value = x; fd.appendChild(o); });
+      const gd = $('#gDomain');
+      if (gd.options.length === 0) d.domains.forEach(x => { const o = el('option', '', x); o.value = x; gd.appendChild(o); });
+    }
+
+    function card(m) {
+      const c = el('article', 'card q ' + m.teacherStatus);
+      const meta = el('div', 'meta');
+      const pill = el('span', 'pill ' + m.teacherStatus, STATUS[m.teacherStatus] || m.teacherStatus);
+      meta.appendChild(pill);
+      if (m.source === 'ai') meta.appendChild(el('span', 'pill pending', '🤖 IA'));
+      [m.id, m.language.toUpperCase(), m.domain, 'difficulté ' + m.difficulty].forEach(t => meta.appendChild(el('span', '', t)));
+      const who = el('span', '', m.reviewedBy ? ('par ' + m.reviewedBy + ' — ' + new Date(m.reviewedAt).toLocaleDateString('fr-FR')) : '');
+      meta.appendChild(who);
+      c.appendChild(meta);
+
+      const h = el('h3', '', (m.media ? m.media + ' ' : '') + m.prompt); h.dir = 'auto'; c.appendChild(h);
+
+      const ch = el('div', 'choices');
+      m.choices.forEach(x => {
+        const d = el('div', 'choice' + (x.id === m.correct ? ' correct' : ''), (x.id === m.correct ? '✓ ' : '') + (x.emoji ? x.emoji + ' ' : '') + x.label);
+        d.dir = 'auto'; ch.appendChild(d);
+      });
+      c.appendChild(ch);
+      if (m.hint) { const p = el('p', 'info', '💡 Indice : ' + m.hint); p.dir = 'auto'; c.appendChild(p); }
+      if (m.explanation) { const p = el('p', 'info', '📘 Explication : ' + m.explanation); p.dir = 'auto'; c.appendChild(p); }
+
+      const edit = el('div', 'edit');
+      const gMin = gradeSelect(m.gradeMin), gMax = gradeSelect(m.gradeMax);
+      const topic = el('input'); topic.placeholder = 'Compétence / chapitre du programme'; topic.value = m.topic || ''; topic.maxLength = 120;
+      const note = el('input'); note.placeholder = 'Remarque (obligatoire si rejet)'; note.value = m.reviewNote || ''; note.maxLength = 300;
+      const wrap = (label, node) => { const w = el('div'); w.appendChild(el('label', '', label)); w.appendChild(node); return w; };
+      edit.appendChild(wrap('Classe min.', gMin)); edit.appendChild(wrap('Classe max.', gMax));
+      edit.appendChild(wrap('Compétence', topic)); edit.appendChild(wrap('Remarque', note));
+      c.appendChild(edit);
+
+      const actions = el('div', 'actions'); const saved = el('span', 'saved');
+      const send = async (status) => {
+        saved.textContent = '…'; saved.style.color = '';
+        const r = await api('/Teacher/Api/Review/' + encodeURIComponent(m.id), {
+          method: 'POST', headers: H,
+          body: JSON.stringify({ status, gradeMin: +gMin.value, gradeMax: +gMax.value, topic: topic.value, note: note.value })
+        });
+        const d = await r.json();
+        if (!r.ok) { saved.textContent = d.message || 'Erreur'; saved.style.color = 'var(--no)'; return; }
+        c.className = 'card q ' + d.teacherStatus;
+        pill.className = 'pill ' + d.teacherStatus; pill.textContent = STATUS[d.teacherStatus];
+        who.textContent = 'par ' + d.reviewedBy + ' — ' + new Date(d.reviewedAt).toLocaleDateString('fr-FR');
+        gMax.value = d.gradeMax;
+        saved.textContent = 'Enregistré ✓';
+        loadStats();
+      };
+      [['ok', '✅ Valider', 'validated'], ['wait', '⏳ Remettre à valider', 'pending'], ['no', '❌ Rejeter', 'rejected']].forEach(([cls, label, st]) => {
+        const b = el('button', 'btn ' + cls, label); b.type = 'button'; b.addEventListener('click', () => send(st)); actions.appendChild(b);
+      });
+      actions.appendChild(saved); c.appendChild(actions);
+      return c;
+    }
+
+    async function loadList() {
+      const p = new URLSearchParams({ page, lang: $('#fLang').value, domain: $('#fDomain').value,
+                                       status: $('#fStatus').value, grade: $('#fGrade').value, q: $('#fQ').value });
+      for (const [k, v] of [...p]) if (v === '') p.delete(k);
+      const d = await (await api('/Teacher/Api/Missions?' + p)).json();
+      pages = d.pages || 1;
+      const list = $('#list'); list.textContent = '';
+      if (!d.items.length) list.appendChild(el('div', 'card', 'Aucune question pour ces filtres.'));
+      d.items.forEach(m => list.appendChild(card(m)));
+      $('#pageInfo').textContent = 'Page ' + d.page + ' / ' + pages + ' — ' + d.total + ' questions';
+      $('#prev').disabled = page <= 1; $('#next').disabled = page >= pages;
+    }
+
+    // ── Génération par IA ──
+    ['#gMin', '#gMax'].forEach(s => { for (let g = 1; g <= 9; g++) { const o = el('option', '', GRADE(g)); o.value = g; $(s).appendChild(o); } });
+    $('#gMax').value = 1;
+    $('#gMin').addEventListener('change', () => { if (+$('#gMax').value < +$('#gMin').value) $('#gMax').value = $('#gMin').value; });
+    $('#gBtn').addEventListener('click', async () => {
+      const msg = $('#gMsg'), btn = $('#gBtn');
+      msg.style.color = ''; msg.textContent = 'Génération en cours… (jusqu\'à une minute)'; btn.disabled = true;
+      try {
+        const r = await api('/Teacher/Api/Generate', { method: 'POST', headers: H, body: JSON.stringify({
+          domain: $('#gDomain').value, language: $('#gLang').value, gradeMin: +$('#gMin').value, gradeMax: +$('#gMax').value,
+          difficulty: +$('#gDiff').value, count: +$('#gCount').value, topic: $('#gTopic').value }) });
+        const d = await r.json();
+        if (!r.ok) { msg.style.color = 'var(--no)'; msg.textContent = d.message || 'Erreur'; }
+        else {
+          msg.textContent = d.added + ' question(s) ajoutée(s) au jeu — à vérifier ci-dessous ✓';
+          $('#fStatus').value = 'pending'; $('#fLang').value = $('#gLang').value; $('#fDomain').value = $('#gDomain').value; $('#fQ').value = ''; $('#fGrade').value = '';
+          page = 1; await loadStats(); await loadList();
+        }
+      } catch (e) { msg.style.color = 'var(--no)'; msg.textContent = 'Erreur réseau.'; }
+      btn.disabled = false;
+    });
+
+    const fg = $('#fGrade');
+    for (let g = 1; g <= 9; g++) { const o = el('option', '', GRADE(g)); o.value = g; fg.appendChild(o); }
+    ['#fLang', '#fDomain', '#fStatus', '#fGrade'].forEach(s => $(s).addEventListener('change', () => { page = 1; loadList(); }));
+    let t; $('#fQ').addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { page = 1; loadList(); }, 350); });
+    $('#prev').addEventListener('click', () => { if (page > 1) { page--; loadList(); window.scrollTo(0, 0); } });
+    $('#next').addEventListener('click', () => { if (page < pages) { page++; loadList(); window.scrollTo(0, 0); } });
+    loadStats().then(loadList);
+  })();
+  </script>
+}
+</main>
+</body>
+</html>

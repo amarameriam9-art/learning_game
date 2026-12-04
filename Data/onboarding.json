@@ -1,0 +1,62 @@
+[
+  {
+    "Id": "q1",
+    "AgeMin": 10,
+    "TextFr": "Tu préfères résoudre une énigme, dessiner ou observer des animaux ?",
+    "TextEn": "Do you prefer solving a puzzle, drawing, or observing animals?",
+    "TextAr": "هل تفضّل حل لغز، أو الرسم، أو مراقبة الحيوانات؟",
+    "Choices": [
+      { "Id":"a", "LabelFr":"🧩 Énigmes", "LabelEn":"🧩 Puzzles", "LabelAr":"🧩 الألغاز", "Emoji":"🧩",
+        "DomainWeights": {"logic":3,"coding":2,"math":1}, "DifficultyDelta": 0 },
+      { "Id":"b", "LabelFr":"🎨 Dessin",  "LabelEn":"🎨 Drawing", "LabelAr":"🎨 الرسم",  "Emoji":"🎨",
+        "DomainWeights": {"arts":3,"music":1},              "DifficultyDelta": 0 },
+      { "Id":"c", "LabelFr":"🐾 Animaux", "LabelEn":"🐾 Animals", "LabelAr":"🐾 الحيوانات","Emoji":"🐾",
+        "DomainWeights": {"animals":3,"science":1,"env":1}, "DifficultyDelta": 0 }
+    ]
+  },
+  {
+    "Id": "q2",
+    "AgeMin": 10,
+    "TextFr": "Quel métier te plairait : astronaute, vétérinaire, programmeur ou artiste ?",
+    "TextEn": "Which job appeals to you: astronaut, vet, programmer, or artist?",
+    "TextAr": "أي مهنة تعجبك: رائد فضاء، بيطري، مبرمج أو فنان؟",
+    "Choices": [
+      { "Id":"a", "LabelFr":"🚀 Astronaute",  "LabelEn":"🚀 Astronaut",  "LabelAr":"🚀 رائد الفضاء", "Emoji":"🚀",
+        "DomainWeights": {"space":3,"science":2},           "DifficultyDelta": 1 },
+      { "Id":"b", "LabelFr":"🐕 Vétérinaire", "LabelEn":"🐕 Vet",        "LabelAr":"🐕 بيطري",       "Emoji":"🐕",
+        "DomainWeights": {"animals":3,"science":1},         "DifficultyDelta": 0 },
+      { "Id":"c", "LabelFr":"💻 Programmeur", "LabelEn":"💻 Programmer",  "LabelAr":"💻 مبرمج",       "Emoji":"💻",
+        "DomainWeights": {"coding":3,"math":2,"logic":1},   "DifficultyDelta": 1 },
+      { "Id":"d", "LabelFr":"🎭 Artiste",     "LabelEn":"🎭 Artist",      "LabelAr":"🎭 فنان",        "Emoji":"🎭",
+        "DomainWeights": {"arts":3,"music":2},              "DifficultyDelta": 0 }
+    ]
+  },
+  {
+    "Id": "q3",
+    "AgeMin": 10,
+    "TextFr": "Tu préfères jouer seul(e) ou aider un ami dans une mission ?",
+    "TextEn": "Do you prefer playing solo or helping a friend in a mission?",
+    "TextAr": "هل تفضّل اللعب بمفردك أو مساعدة صديق في مهمة؟",
+    "Choices": [
+      { "Id":"a", "LabelFr":"🧘 Seul(e)",     "LabelEn":"🧘 Solo",   "LabelAr":"🧘 بمفردي",    "Emoji":"🧘",
+        "DomainWeights": {"logic":2,"math":1},              "DifficultyDelta": 0 },
+      { "Id":"b", "LabelFr":"🤝 Avec un ami", "LabelEn":"🤝 With a friend","LabelAr":"🤝 مع صديق","Emoji":"🤝",
+        "DomainWeights": {"general":2,"languages":1},       "DifficultyDelta": 0 }
+    ]
+  },
+  {
+    "Id": "q4",
+    "AgeMin": 10,
+    "TextFr": "Tu veux des missions faciles, moyennes ou difficiles ?",
+    "TextEn": "Do you want easy, medium, or hard missions?",
+    "TextAr": "هل تريد مهاماً سهلة، متوسطة أم صعبة؟",
+    "Choices": [
+      { "Id":"a", "LabelFr":"😊 Faciles",   "LabelEn":"😊 Easy",   "LabelAr":"😊 سهلة",    "Emoji":"😊",
+        "DomainWeights": {}, "DifficultyDelta": -1 },
+      { "Id":"b", "LabelFr":"🙂 Moyennes",  "LabelEn":"🙂 Medium", "LabelAr":"🙂 متوسطة",  "Emoji":"🙂",
+        "DomainWeights": {}, "DifficultyDelta": 0 },
+      { "Id":"c", "LabelFr":"💪 Difficiles","LabelEn":"💪 Hard",   "LabelAr":"💪 صعبة",    "Emoji":"💪",
+        "DomainWeights": {}, "DifficultyDelta": 1 }
+    ]
+  }
+]

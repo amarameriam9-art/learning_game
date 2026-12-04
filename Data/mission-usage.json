@@ -1,0 +1,49 @@
+{
+  "reading|ar": [
+    "sc5-reading-01-ar",
+    "sc5-reading-02-ar"
+  ],
+  "language|ar": [
+    "sc5-language-01-ar",
+    "sc5-language-02-ar",
+    "sc5-language-03-ar",
+    "sc5-language-04-ar"
+  ],
+  "math|ar": [
+    "sc1-math-01-ar",
+    "sc1-math-04-ar",
+    "sc5-math-02-ar",
+    "sc5-math-03-ar",
+    "sc5-math-04-ar",
+    "sc5-math-07-ar",
+    "sc5-math-10-ar",
+    "sc5-math-14-ar",
+    "sc6-math-01-ar",
+    "sc6-math-02-ar",
+    "sc6-math-03-ar"
+  ],
+  "science|ar": [
+    "sc1-science-03-ar",
+    "sc1-science-04-ar",
+    "sc5-science-01-ar",
+    "sc5-science-02-ar",
+    "sc5-science-03-ar",
+    "sc5-science-04-ar",
+    "sc6-science-02-ar",
+    "sc6-science-03-ar",
+    "sc6-science-04-ar"
+  ],
+  "geo|ar": [
+    "sc5-geo-01-ar",
+    "sc5-geo-02-ar",
+    "sc5-geo-03-ar",
+    "sc6-geo-01-ar",
+    "sc6-geo-02-ar",
+    "sc6-geo-03-ar"
+  ],
+  "history|ar": [
+    "sc5-history-01-ar",
+    "sc5-history-02-ar",
+    "sc5-history-03-ar"
+  ]
+}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="عبقرينو">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2f9e"/><stop offset="1" stop-color="#0d1033"/></linearGradient>
+    <linearGradient id="bulb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe45e"/><stop offset="1" stop-color="#ff9140"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".42" r=".5"><stop offset="0" stop-color="#ffd23f" stop-opacity=".55"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="10" y="10" width="492" height="492" rx="102" fill="none" stroke="#53e0ff" stroke-opacity=".55" stroke-width="6"/>
+  <circle cx="256" cy="214" r="200" fill="url(#glow)"/>
+  <!-- ampoule -->
+  <circle cx="256" cy="214" r="124" fill="url(#bulb)"/>
+  <path d="M206 318h100l-12 40h-76z" fill="#ffb347"/>
+  <rect x="196" y="352" width="120" height="26" rx="13" fill="#d9dcff"/>
+  <rect x="212" y="384" width="88" height="24" rx="12" fill="#aab0ee"/>
+  <rect x="232" y="414" width="48" height="20" rx="10" fill="#8c93e0"/>
+  <!-- labyrinthe en spirale dans l'ampoule -->
+  <path d="M256 214h24v-24h-48v48h72v-72h-96v96h120v-120" fill="none" stroke="#1b1f6b" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="328" cy="142" r="13" fill="#4cf2a0" stroke="#0d1033" stroke-width="5"/>
+  <circle cx="256" cy="214" r="9" fill="#ff5fa8" stroke="#0d1033" stroke-width="4"/>
+  <!-- étincelles -->
+  <path d="M96 110l8 20 20 8-20 8-8 20-8-20-20-8 20-8z" fill="#fff"/>
+  <path d="M424 80l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#ffd23f"/>
+  <path d="M430 262l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#53e0ff"/>
+</svg>
